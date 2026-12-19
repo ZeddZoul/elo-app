@@ -1,6 +1,6 @@
 import { AppState, EMPTY_STATE } from "./types";
 
-const KEY = "elo.shop.v3";
+const KEY = "elo.shop.v4";
 
 /** Returns null when nothing has been saved yet, so the caller can load the sample shop. */
 export function loadState(): AppState | null {

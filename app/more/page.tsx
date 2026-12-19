@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Sheet } from "@/components/Sheet";
 import { btnGhost, PageTitle, useResetOnLeave } from "@/components/ui";
+import { DEMO } from "@/lib/demo";
 import { useApp } from "@/lib/store";
 import { T } from "@/lib/text";
 
@@ -41,16 +42,18 @@ export default function MorePage() {
 
       <section aria-labelledby="data-title" className="mt-4">
         <h2 id="data-title" className="text-sm font-bold uppercase tracking-wide text-muted">
-          {T.more.data}
+          {DEMO ? T.more.data : T.more.yourData}
         </h2>
         <div className="mt-2 flex flex-col gap-2">
-          <button onClick={() => setConfirm("reset")} className={`${btnGhost} justify-start py-2 text-left`}>
-            <RotateCcw aria-hidden className="h-5 w-5 shrink-0" />
-            <span className="leading-tight">
-              {T.more.reset}
-              <span className="block text-sm font-normal text-muted">{T.more.resetHint}</span>
-            </span>
-          </button>
+          {DEMO && (
+            <button onClick={() => setConfirm("reset")} className={`${btnGhost} justify-start py-2 text-left`}>
+              <RotateCcw aria-hidden className="h-5 w-5 shrink-0" />
+              <span className="leading-tight">
+                {T.more.reset}
+                <span className="block text-sm font-normal text-muted">{T.more.resetHint}</span>
+              </span>
+            </button>
+          )}
           <button onClick={() => setConfirm("clear")} className={`${btnGhost} justify-start py-2 text-left`}>
             <Trash2 aria-hidden className="h-5 w-5 shrink-0" />
             <span className="leading-tight">

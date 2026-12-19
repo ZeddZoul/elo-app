@@ -151,6 +151,7 @@ export const T = {
     helper: "Helper",
     helperHint: "Ask about your business in plain words",
     data: "Demo data",
+    yourData: "Your data",
     reset: "Reset demo data",
     resetHint: "Bring back the sample shop.",
     resetConfirm: "Replace everything with the sample shop?",

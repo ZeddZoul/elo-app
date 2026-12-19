@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { buildSample } from "@/data/sample";
+import { DEMO } from "./demo";
 import { PeriodKey, toDateInput, startOfMonth, weekKey } from "./calc";
 import * as change from "./mutations";
 import { loadState, saveState } from "./storage";
@@ -48,8 +49,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const started = Date.now();
-    // First visit: load the sample shop so every screen has something to show.
-    setState(loadState() ?? buildSample(started));
+    // First visit: an empty shop, or the sample shop when trying the app locally.
+    setState(loadState() ?? (DEMO ? buildSample(started) : { ...EMPTY_STATE, tipSeenWeek: weekKey(started) }));
     setNow(started);
     setReportState((r) => ({ ...r, from: toDateInput(startOfMonth(started)), to: toDateInput(started) }));
     setReady(true);
